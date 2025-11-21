@@ -32,7 +32,7 @@ const TransactionList = () => {
               </div>
               <div className="flex items-center gap-lg">
                 <span className={`font-bold text-lg ${t.type === 'income' ? 'text-success' : 'text-danger'}`}>
-                  {t.type === 'income' ? '+' : '-'}${Number(t.amount).toFixed(2)}
+                  {t.type === 'income' ? '+' : '-'}LKR {Number(t.amount).toFixed(2)}
                 </span>
                 <button 
                   onClick={() => deleteTransaction(t.id)}

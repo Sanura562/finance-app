@@ -44,8 +44,27 @@ export const FinanceProvider = ({ children }) => {
     );
   };
 
+  const getChartData = () => {
+    // Group transactions by date
+    const grouped = transactions.reduce((acc, curr) => {
+      const date = curr.date;
+      if (!acc[date]) {
+        acc[date] = { date, income: 0, expense: 0 };
+      }
+      if (curr.type === 'income') {
+        acc[date].income += Number(curr.amount);
+      } else {
+        acc[date].expense += Number(curr.amount);
+      }
+      return acc;
+    }, {});
+
+    // Convert to array and sort by date
+    return Object.values(grouped).sort((a, b) => new Date(a.date) - new Date(b.date));
+  };
+
   return (
-    <FinanceContext.Provider value={{ transactions, addTransaction, deleteTransaction, getTotals }}>
+    <FinanceContext.Provider value={{ transactions, addTransaction, deleteTransaction, getTotals, getChartData }}>
       {children}
     </FinanceContext.Provider>
   );
